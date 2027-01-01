@@ -16,7 +16,7 @@ function Student() {
     async function load() {
       const response=await fetch('/api/progress',{cache:'no-store',signal:controller.signal})
       if(response.status===401) return location.replace('/')
-      if(response.status===403) return location.replace('/dashboard.html')
+      if(response.status===403) return setRecord({guide:true,courses:[]})
       if(response.status===404) return setMessage('No Y23 record found. Contact your coordinator.')
       if(!response.ok) throw Error()
       setRecord(await response.json())
@@ -26,9 +26,9 @@ function Student() {
     })
     return ()=>controller.abort()
   },[])
-  return record?<Dashboard mode="personal" record={record}/>:<main className="page py-10">
+  return record?<Dashboard mode={record.guide?'faculty':'personal'} record={record}/>:<main className="page py-10">
     <p role="status">{message}</p>
-    <a href="/dashboard.html" className="text-link">Course pool &amp; shortlist →</a>
+
   </main>
 }
 

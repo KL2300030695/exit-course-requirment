@@ -32,6 +32,6 @@ The importer checks all four branch sheets against Course Detail. Review the pub
 
 GitHub Pages serves the historical root index with links to Vercel. The production project is deployed separately. It uses dist/ and api/ with the existing AUTH_MICROSOFT_ENTRA_ID_ID, AUTH_MICROSOFT_ENTRA_ID_ISSUER and AUTH_MICROSOFT_ENTRA_ID_SECRET settings. The callback is tied to the production origin.
 
-The private faculty and shortlist implementation stays in Vercel. For a production release, overlay this repository's new application files on the pinned private files using scripts/release.mjs. This preserves api/_admins.js, api/session.js, public/dashboard.html, public/dashboard.js and public/style.css by their existing Vercel file references. The public checkout has minimal session and administrator adapters for testing. Do not replace the private deployment with a direct Git import.
+The release script references the existing private faculty allowlist on Vercel. Signed-in faculty see the requirements guide. Students see their individual exit requirements first and can review course history under My courses. The legacy dashboard URL redirects to /progress.html.
 
 Run npm test first. Set VERCEL_TOKEN, VERCEL_TEAM_ID, and VERCEL_PROJECT_ID in the release environment. Run node scripts/release.mjs and check the deployment reaches READY. No student data belongs in the deployment source files.

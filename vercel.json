@@ -23,5 +23,12 @@
     }
   ],
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/dashboard.html",
+      "destination": "/progress.html",
+      "permanent": false
+    }
+  ]
 }

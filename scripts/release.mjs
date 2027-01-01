@@ -1,5 +1,4 @@
-// Preserve the private dashboard files by reference. Update these pins when
-// the faculty directory or registration dashboard is updated on Vercel.
+// Keep the authorized faculty list private on Vercel.
 import {readFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 const {VERCEL_TOKEN, VERCEL_TEAM_ID, VERCEL_PROJECT_ID} = process.env
@@ -10,31 +9,11 @@ const files = [
     "file": "api/_admins.js",
     "sha": "9912b27139a6e0bd32cf91ac533cf69e2131e2b5",
     "size": 401
-  },
-  {
-    "file": "api/session.js",
-    "sha": "e790d1eee229ffa888ba3ec4f26b8aa2ddfe4dbd",
-    "size": 1935
-  },
-  {
-    "file": "public/dashboard.html",
-    "sha": "c1d8e01cd56b70a487f1a31444cc42962460868c",
-    "size": 3657
-  },
-  {
-    "file": "public/dashboard.js",
-    "sha": "04c6bf31741d43a90601c084f737093505f6e156",
-    "size": 9405
-  },
-  {
-    "file": "public/style.css",
-    "sha": "dc3f02783fbfb224965fe2609521140044a838d3",
-    "size": 5025
   }
 ]
 for(const file of [
   'api/auth/callback/microsoft-entra-id.js','api/login.js','api/logout.js',
-  'api/progress.js','lib/session.js','package.json','scripts/check.js','vercel.json',
+  'api/progress.js','api/session.js','lib/session.js','package.json','scripts/check.js','vercel.json',
   'astro.config.mjs','package-lock.json','src/pages/index.astro','src/pages/progress.astro',
   'src/main.jsx','src/Home.jsx','src/Layout.astro','public/login.js','src/Cards.jsx','src/Dashboard.jsx',
   'src/SubjectArt.jsx','src/subjects.js','src/Icon.jsx','src/sample.js','src/theme.css','public/audit.js','public/rules.json'

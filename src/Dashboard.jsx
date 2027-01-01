@@ -34,18 +34,18 @@ const filters={
     All:()=>true
   },
   Requirements:{
+    All:()=>true,
     Met:g=>g.status==='Met',
     Awaiting:g=>g.status==='Awaiting',
-    'Needs attention':g=>!['Met','Optional'].includes(g.status),
-    All:()=>true
+    'Needs attention':g=>!['Met','Optional','Awaiting'].includes(g.status)
   }
 }
 
 function Explorer({record,guide,demo}) {
   const groups=useMemo(()=>audit(rules,record),[record])
   const certificates=demo && new URLSearchParams(location.search).has('certificates')
-  const [view,setView]=useState(guide||certificates?'Requirements':'My courses')
-  const [filter,setFilter]=useState(guide||certificates?'All':'Completed')
+  const [view,setView]=useState('Requirements')
+  const [filter,setFilter]=useState('All')
   const [query,setQuery]=useState(certificates?'VAC + VAC-L':'')
   const cards=view==='My courses'
   const source=cards?record.courses:groups
@@ -63,7 +63,7 @@ function Explorer({record,guide,demo}) {
     <div className="flex flex-wrap items-center justify-between gap-3">
       {guide?<h2 className="text-2xl font-bold">Course categories</h2>:
         <div role="group" aria-label="Dashboard view" className="flex w-full rounded-xl bg-indigo-100/70 p-1 sm:w-auto">
-          {Object.keys(filters).map(name=><button key={name} onClick={()=>reset(name)} aria-pressed={view===name}
+          {['Requirements','My courses'].map(name=><button key={name} onClick={()=>reset(name)} aria-pressed={view===name}
             className="flex-1 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-600 aria-pressed:bg-white aria-pressed:text-indigo-700 aria-pressed:shadow-sm sm:px-5">{name}</button>)}
         </div>}
       <label className="relative w-full sm:w-72">
@@ -92,19 +92,18 @@ function Explorer({record,guide,demo}) {
 }
 
 export function Dashboard({record,mode}) {
-  const guide=mode==='guide', demo=mode==='demo'
+  const guide=mode==='guide'||mode==='faculty', demo=mode==='demo'
   return <main className="page py-7 sm:py-10">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <p className="eyebrow">Y23 / {demo?'SAMPLE DASHBOARD':record.branch||'HTR'}</p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">{guide?'Exit requirements':'Degree progress'}</h1>
+        <p className="eyebrow">Y23 / {demo?'SAMPLE REQUIREMENTS':record.branch||'HTR'}</p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">Exit requirements</h1>
       </div>
-      {guide||demo?<SignIn/>:<a className="action" href="/dashboard.html">Course pool &amp; shortlist →</a>}
+      {(mode==='guide'||demo)&&<SignIn/>}
     </div>
     <div className="mt-3 text-sm text-slate-600">
       {demo && 'Fictional example. Sign in to view your own courses.'}
       {guide && 'Select a category to see course codes and branch conditions.'}
-      {record.partial && 'Partial record. Check missing courses in ERP.'}
     </div>
     {!guide && <Summary record={record}/>}
     <Explorer record={record} guide={guide} demo={demo}/>
