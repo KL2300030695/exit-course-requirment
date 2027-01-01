@@ -35,8 +35,9 @@ const files = [
 for(const file of [
   'api/auth/callback/microsoft-entra-id.js','api/login.js','api/logout.js',
   'api/progress.js','lib/session.js','package.json','scripts/check.js','vercel.json',
-  'public/index.html','public/login-ui.js','public/progress.js','public/progress.html',
-  'public/portal.css','public/audit.js','public/rules.json'
+  'scripts/build.js','package-lock.json',
+  'src/main.jsx','src/Home.jsx','src/Campus.jsx','src/Cards.jsx','src/Dashboard.jsx',
+  'src/Icon.jsx','src/sample.js','src/theme.css','public/audit.js','public/rules.json'
 ]) files.push({file,data:readFileSync(file,'utf8')})
 const response=await fetch('https://api.vercel.com/v13/deployments?teamId='+encodeURIComponent(VERCEL_TEAM_ID),{
   method:'POST',

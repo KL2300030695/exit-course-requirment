@@ -4,6 +4,12 @@
 
 Students sign in through KL Microsoft Entra and review their own CGPA, registered and earned credits, pending results, and course history. The progress API derives identity from a signed session. The ERP link opens the official site separately. This is a workbook snapshot for planning. Faculty determine equivalences and degree eligibility.
 
+## React student application
+
+The sign-in screen, sample dashboard, student progress and public guide use React JSX and Tailwind CSS. Edit components in src/. The build bundles React locally with esbuild and generates the browser entry documents and hashed assets in public/. The existing /progress.html URLs remain valid. No student records are used in the front-end build.
+
+Run npm ci, npm test and npm run build with Node 22 or newer. For a local sample run python -m http.server 8193 --directory public and visit http://localhost:8193/progress.html?demo. The static preview has no server authentication. The production server provides the signed-in API.
+
 ## Rules
 
 The guide merges 23 TABLE rows with the separate PE-3 entry from Courses. SDC, PRI, PE-3 and certification evidence require review. Check the alternate Chemistry, Physics and ME codes with faculty. Only promotion P contributes to completed requirements. Course history retains other outcomes. Zero displayed credit totals on pending rows indicate no credit posted in the export.
