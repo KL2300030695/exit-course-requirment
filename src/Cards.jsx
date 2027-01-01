@@ -1,3 +1,4 @@
+import {SubjectArt} from './SubjectArt'
 import {Icon} from './Icon'
 
 function Badge({state}) {
@@ -10,28 +11,22 @@ function Badge({state}) {
   </span>
 }
 
-const subjectStyles={
-  math:'bg-amber-100 text-amber-800', book:'bg-teal-50 text-teal-800',
-  code:'bg-indigo-50 text-indigo-700', lab:'bg-blue-50 text-blue-700'
-}
 function courseTitle(title) {
   if(!title || title!==title.toUpperCase()) return title
   return title.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase())
-    .replace(/\b(ai|iot|sql|ml|aws|dbms|crt|ii|iii|iv|nptel|erp|html|css|api|ibm|ccna)\b/gi,s=>s.toUpperCase())
+    .replace(/\b(ai|jsa|clf|c02|dva|saa|mls|pcap|ceh|dbms|iot|sql|ml|aws|crt|ii|iii|iv|nptel|erp|html|css|api|ibm|ccna)\b/gi,s=>s.toUpperCase())
+    .replace(/Javascript/g,'JavaScript')
+    .replace(/Github/g,'GitHub').replace(/Mongodb/g,'MongoDB')
 }
 
 export function CourseCards({courses}) {
   return <div className="card-grid">{courses.map(([code,title,,state,credits],i)=>{
-    const subject=/^(22|23)(CS|SC|AD|CI|SD)|^CRTCOD/.test(code)?'code':
-      /^(22|23)(CY|PH|BT)/.test(code)?'lab':/^23MT/.test(code)?'math':'book'
     return <article key={code+'-'+i} className="flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
       <div className="flex items-center justify-between">
-        <span className={'grid size-10 place-items-center rounded-xl '+subjectStyles[subject]}>
-          <Icon name={subject} className="size-6"/>
-        </span>
+        <SubjectArt code={code} title={title}/>
         <Badge state={state}/>
       </div>
-      <h3 className="break-words text-lg font-semibold leading-snug tracking-tight">{courseTitle(title)||code}</h3>
+      <h3 className="[overflow-wrap:anywhere] text-lg text-[#151d45] font-semibold leading-snug tracking-tight">{courseTitle(title)||code}</h3>
       <div className="mt-auto flex justify-between gap-3 border-t border-slate-100 pt-3 text-sm text-slate-600">
         <span className="break-all font-mono">{code}</span>
         <span className="text-right font-semibold">{credits||state==='Passed'?credits+' cr':'Credits pending'}</span>

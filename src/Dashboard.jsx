@@ -41,11 +41,12 @@ const filters={
   }
 }
 
-function Explorer({record,guide}) {
+function Explorer({record,guide,demo}) {
   const groups=useMemo(()=>audit(rules,record),[record])
-  const [view,setView]=useState(guide?'Requirements':'My courses')
-  const [filter,setFilter]=useState(guide?'All':'Completed')
-  const [query,setQuery]=useState('')
+  const certificates=demo && new URLSearchParams(location.search).has('certificates')
+  const [view,setView]=useState(guide||certificates?'Requirements':'My courses')
+  const [filter,setFilter]=useState(guide||certificates?'All':'Completed')
+  const [query,setQuery]=useState(certificates?'VAC + VAC-L':'')
   const cards=view==='My courses'
   const source=cards?record.courses:groups
   const q=query.trim().toLowerCase()
@@ -106,7 +107,7 @@ export function Dashboard({record,mode}) {
       {record.partial && 'Partial record. Check missing courses in ERP.'}
     </div>
     {!guide && <Summary record={record}/>}
-    <Explorer record={record} guide={guide}/>
+    <Explorer record={record} guide={guide} demo={demo}/>
     <footer className="my-8 text-sm text-slate-600">Y23 IRD–HTR · Based on a workbook snapshot. Confirm equivalences and degree eligibility with your department.</footer>
   </main>
 }
