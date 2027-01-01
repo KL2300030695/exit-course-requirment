@@ -2,7 +2,9 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "esbuild": "^0.25.12",
+    "@astrojs/react": "^4.4.2",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
+    "astro": "^5.18.2",
     "openid-client": "6.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -10,6 +12,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "build": "node scripts/check.js && node scripts/build.js"
+    "build": "node scripts/check.js && astro build",
+    "dev": "astro dev",
+    "preview": "astro preview"
   }
 }

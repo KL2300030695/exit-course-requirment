@@ -23,5 +23,5 @@
     }
   ],
   "buildCommand": "npm run build",
-  "outputDirectory": "public"
+  "outputDirectory": "dist"
 }

@@ -3,17 +3,29 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-[#f5f7f8] text-[#162f36] antialiased; }
-  :focus-visible { @apply outline outline-2 outline-offset-4 outline-amber-600; }
+  body {
+    font-family:'Plus Jakarta Sans Variable',system-ui,sans-serif;
+    @apply min-h-screen bg-[#f6f7fd] text-[#151d45] antialiased;
+  }
+  :focus-visible { @apply outline outline-2 outline-offset-4 outline-indigo-600; }
   summary::-webkit-details-marker { display: none; }
 }
 @layer components {
-  .page { @apply mx-auto w-[91%] max-w-[1080px]; }
-  .eyebrow { @apply text-xs font-bold tracking-[.15em] text-teal-800; }
-  .action { @apply inline-flex items-center justify-center gap-3 rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900; }
-  .text-link { @apply font-semibold text-teal-800 hover:underline; }
+  .page { @apply mx-auto w-[92%] max-w-[1180px]; }
+  .hero {box-shadow:0 15px 50px #2427690b,0 0 0 1px #e6e8fb}
+  .eyebrow { @apply text-xs font-bold tracking-[.15em] text-indigo-700; }
+  .action { @apply inline-flex items-center justify-center gap-3 rounded-xl bg-indigo-700 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-indigo-200 hover:bg-indigo-900; }
+  .text-link { @apply font-semibold text-indigo-700 hover:underline; }
   .card-grid { @apply grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4; }
   .summary-band {
-    background: repeating-radial-gradient(circle at 105% 160%,transparent 0 13px,#98e7c31a 14px,transparent 15px 19px),linear-gradient(105deg,#10343c,#14574f);
+    background:linear-gradient(90deg,#171b49 0%,#1d225aee 35%,#151947ad 100%),
+      url('/art/campus.webp') right 55% / cover no-repeat;
+  }
+  @media(min-width:1024px){
+    .summary-band {
+      padding-right:24%;
+      background:linear-gradient(90deg,#171b49 0%,#222660 34%,#191d52c9 65%,transparent 87%),
+        url('/art/campus.webp') right 52% / 68% auto no-repeat;
+    }
   }
 }

@@ -1,11 +1,11 @@
 import {useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Header,Home} from './Home'
+import {Header} from './Home'
 import {Dashboard} from './Dashboard'
 import {sample} from './sample'
 
 const params=new URLSearchParams(location.search)
-const mode=location.pathname==='/'||location.pathname==='/index.html'?'home':
+const mode=
   params.has('guide')?'guide':params.has('demo')?'demo':'personal'
 
 function Student() {
@@ -35,7 +35,7 @@ function Student() {
 function App() {
   return <>
     <Header signedIn={mode==='personal'}/>
-    {mode==='home'?<Home error={params.get('error')}/>:mode==='personal'?<Student/>:
+    {mode==='personal'?<Student/>:
       <Dashboard mode={mode} record={mode==='demo'?sample():{courses:[]}}/>}
   </>
 }

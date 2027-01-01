@@ -49,10 +49,10 @@ export function Requirement({group:g,guide,searching}) {
           {g.count===1?' course':' courses'}{g.credits?' · '+(guide?'':g.earned+' / ')+g.credits+' cr':''}</span>
       </div>
       {!guide && <>
-        <progress className="hidden h-2 w-1/6 accent-teal-700 sm:block" aria-label={g.name+' course count'} max={g.count} value={Math.min(g.count,g.done)}/>
+        <progress className="hidden h-2 w-1/6 accent-indigo-700 sm:block" aria-label={g.name+' course count'} max={g.count} value={Math.min(g.count,g.done)}/>
         <Badge state={g.status}/>
       </>}
-      <span className="text-xl text-teal-700 group-open:rotate-45" aria-hidden="true">+</span>
+      <span className="text-xl text-indigo-700 group-open:rotate-45" aria-hidden="true">+</span>
     </summary>
     <div className="space-y-3 text-sm text-slate-600">
       {g.note && <p>{g.note}</p>}
