@@ -38,7 +38,7 @@ export function Home() {
         <p className="mt-4 text-xs font-medium leading-relaxed text-slate-500">Use your KL student or authorized faculty account.</p>
         <a className="text-link mt-5 text-sm" href="/progress.html?guide">Browse exit requirements →</a>
       </div>
-      <img src="/art/graduates.webp" width="1160" height="773" alt="Two graduates celebrating on an illustrated campus" className="h-full w-full object-cover object-center"/>
+      <img src="/art/graduation.webp" width="1200" height="800" alt="Graduation cap and diploma beside a library window" className="h-full w-full object-cover object-center"/>
     </section>
   </main>
 }

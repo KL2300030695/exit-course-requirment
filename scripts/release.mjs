@@ -18,7 +18,7 @@ for(const file of [
   'src/main.jsx','src/Home.jsx','src/Layout.astro','public/login.js','src/Cards.jsx','src/Dashboard.jsx',
   'src/SubjectArt.jsx','src/subjects.js','src/Icon.jsx','src/sample.js','src/theme.css','public/audit.js','public/rules.json'
 ]) files.push({file,data:readFileSync(file,'utf8')})
-for (const file of ['public/art/campus.webp','public/art/graduates.webp','public/art/subjects.webp']) {
+for (const file of ['public/art/campus.webp','public/art/graduation.webp','public/art/subjects.webp']) {
   files.push({file,data:readFileSync(file,'base64'),encoding:'base64'})
 }
 const response=await fetch('https://api.vercel.com/v13/deployments?teamId='+encodeURIComponent(VERCEL_TEAM_ID),{
