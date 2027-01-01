@@ -1,30 +1,31 @@
-# Exit Course Requirement — HTR
+# Y23 HTR exit requirements
 
-A privacy-conscious, static course guidance website for R23/HTR exit-course planning.
+[Student portal](https://exit-course-requirment.vercel.app/) · [Public course guide](https://exit-course-requirment.vercel.app/progress.html?guide)
 
-## Public website
+Students sign in through KL Microsoft Entra and review their own CGPA, registered and earned credits, pending results, and course history. The progress API derives identity from a signed session. The ERP link opens the official site separately. This is a workbook snapshot for planning. Faculty determine equivalences and degree eligibility.
 
-GitHub Pages URL (after Pages is enabled and deployment succeeds):
+## Rules
 
-https://kl2300030695.github.io/exit-course-requirment/
+The guide merges 23 TABLE rows with the separate PE-3 entry from Courses. SDC, PRI, PE-3 and certification evidence require review. Check the alternate Chemistry, Physics and ME codes with faculty. Only promotion P contributes to completed requirements. Course history retains other outcomes. Zero displayed credit totals on pending rows indicate no credit posted in the export.
 
-## What it does
+## Data refresh
 
-- Explains how to distinguish passed, already registered/awaiting-result, and potentially outstanding courses.
-- Shows a general, non-student-specific HTR course reference.
-- Allows an authorized coordinator to open the existing private HTML dashboard **on their own device** without uploading that file to a server.
+Use Node 22 or newer and Python with openpyxl in a private workspace. Run from the repository root with the workbooks stored outside it.
 
-## Privacy and accuracy
+```sh
+umask 077
+set -o pipefail
+python scripts/import.py /private/results.xlsx /private/requirements.xlsx | node scripts/pack.cjs > ../cohort.private
+npm test
+HTR_Y23_PROGRESS_V1="$(cat ../cohort.private)" npm run build
+```
 
-**Do not commit the original HTR HTML dashboard to this public repository.** It embeds student names, registration numbers, grades, backlog and course-status details for 196 students. A client-side student-ID lookup would not protect that data if hosted publicly.
+The importer checks all four branch sheets against Course Detail. Review the public rules JSON and audit logic together if categories change. The private output is compressed, not encrypted. Set HTR_Y23_PROGRESS_V1 as a sensitive production variable in the approved Vercel project before deployment. Never commit the private output, student spreadsheets, faculty list or credentials.
 
-The website does not fetch university ERP data. Its general course list is historical planning guidance only, not an eligibility or registration decision.
+## Deployment
 
-## Publish using GitHub Pages
+GitHub Pages serves the historical root index with links to Vercel. The production project is deployed separately. It uses public/ and api/ with the existing AUTH_MICROSOFT_ENTRA_ID_ID, AUTH_MICROSOFT_ENTRA_ID_ISSUER and AUTH_MICROSOFT_ENTRA_ID_SECRET settings. The callback is tied to the production origin.
 
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. The included `Deploy static site to GitHub Pages` workflow deploys the `index.html` file after a push to `main`.
-4. After the workflow succeeds, share the GitHub Pages URL above.
+The private faculty and shortlist implementation stays in Vercel. For a production release, overlay this repository's new application files on the pinned private files using scripts/release.mjs. This preserves api/_admins.js, api/session.js, public/dashboard.html, public/dashboard.js and public/style.css by their existing Vercel file references. The public checkout has minimal session and administrator adapters for testing. Do not replace the private deployment with a direct Git import.
 
-For an actual public student-ID status lookup, use an authenticated backend that limits each student to their own authorized record; never ship the full dataset to the browser.
+Run npm test first. Set VERCEL_TOKEN, VERCEL_TEAM_ID, and VERCEL_PROJECT_ID in the release environment. Run node scripts/release.mjs and check the deployment reaches READY. No student data belongs in the deployment source files.

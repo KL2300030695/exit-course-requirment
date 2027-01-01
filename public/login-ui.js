@@ -1,0 +1,1 @@
+const e=new URLSearchParams(location.search).get('error');if(e)document.getElementById('error').textContent=e==='account'?'Use your KL University student or authorized faculty account.':'Sign-in failed. Please try again.';else fetch('/api/session',{cache:'no-store'}).then(r=>{if(r.ok)location.replace('/progress.html')}).catch(()=>{});

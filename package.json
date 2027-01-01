@@ -1,0 +1,1 @@
+{"private":true,"type":"module","dependencies":{"openid-client":"6.8.1"},"scripts":{"test":"node --test","build":"node scripts/check.js"}}

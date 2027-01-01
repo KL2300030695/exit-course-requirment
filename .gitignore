@@ -1,0 +1,5 @@
+*.xlsx
+.env*
+node_modules/
+*.br
+*.private*
